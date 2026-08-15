@@ -1,0 +1,20 @@
+Juan Esteban Ávila Trujillo - 20251020054
+
+¿Qué clase nueva deben crear, de qué tipo debe heredar o implementar, y por qué esta
+operación no requiere tocar Comprobante ni ninguna de sus cuatro subclases?
+
+Respuesta:
+
+Se debe crear una única clase nueva, ExportadorEDI, que implemente la interfaz
+ExportadorFormato (la que ya usan ExportadorXML, ExportadorPDF y
+ExportadorJSON) definiendo su propio método exportar. Esto no exige tocar
+Comprobante ni sus cuatro subclases, que es lo que se busca,  porque ellas nunca conocen ni dependen de las
+clases concretas de exportación, solo conocen la interfaz ExportadorFormato a través
+de la composición (el atributo "exportador") inyectada por constructor. Al agregar
+un nuevo formato basta con que la nueva clase cumpla ese contrato, el polimorfismo
+hace que Comprobante.procesar() invoque exportador.exportar(...) sin importar cuál
+implementación concreta se le haya inyectado. Esta es precisamente la ventaja del
+patrón Bridge, desacopla la jerarquía de abstracción de las jerarquías de
+implementación, permitiendo que cada eje (tipo de comprobante, formato, canal,
+proveedor de firma) crezca de forma independiente sin crecer de subclases exponencialmente y sin
+modificar código ya existente.
